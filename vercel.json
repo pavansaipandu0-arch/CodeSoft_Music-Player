@@ -1,0 +1,10 @@
+{
+  "outputDirectory": "src",
+  "cleanUrls": false,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/Music.html"
+    }
+  ]
+}
