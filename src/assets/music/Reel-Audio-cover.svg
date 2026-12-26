@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="245" r="145" fill="#fff" opacity=".14"/>
+  <circle cx="300" cy="245" r="92" fill="none" stroke="#fff" stroke-width="18"/>
+  <circle cx="300" cy="245" r="26" fill="#fff"/>
+  <path d="M300 153v92m0 0 80-46m-80 46-80-46" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+  <text x="300" y="470" fill="#fff" font-family="Arial, sans-serif" font-size="48" font-weight="700" text-anchor="middle">Reel Audio</text>
+</svg>

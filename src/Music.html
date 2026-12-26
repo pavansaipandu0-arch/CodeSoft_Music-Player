@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090f">
+    <title>VIBE PLAYER</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="Music.css?v=20261226-3">
+</head>
+<body>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+        <i class="fa-solid fa-ellipsis-vertical"></i>
+    </button>
+
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <div class="app-shell">
+        <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+            <a href="#home" class="logo" data-page="home" aria-label="Vibe Player home">
+                <i class="fa-solid fa-wave-square"></i>
+                <span>VIBE<span>PLAYER</span></span>
+            </a>
+
+            <nav class="primary-nav">
+                <p class="menu-title">MENU</p>
+                <a href="#home" class="nav-link active" data-page="home">
+                    <i class="fa-solid fa-house"></i><span>Home</span>
+                </a>
+                <a href="#discover" class="nav-link" data-page="discover">
+                    <i class="fa-solid fa-compass"></i><span>Discover</span>
+                </a>
+                <a href="#artists" class="nav-link" data-page="artists">
+                    <i class="fa-solid fa-user-group"></i><span>Artists</span>
+                </a>
+                <a href="#library" class="nav-link" data-page="library">
+                    <i class="fa-solid fa-music"></i><span>My Library</span>
+                </a>
+                <a href="#favorites" class="nav-link" data-page="favorites">
+                    <i class="fa-solid fa-heart"></i><span>Favorites</span>
+                </a>
+
+                <p class="menu-title">YOUR COLLECTION</p>
+                <a href="#library" class="nav-link" data-page="library">
+                    <i class="fa-solid fa-compact-disc"></i><span>My Songs</span>
+                </a>
+                <a href="#favorites" class="nav-link" data-page="favorites">
+                    <i class="fa-solid fa-heart"></i><span>Liked Songs</span>
+                </a>
+            </nav>
+
+            <button id="profileNav" class="profile-card" type="button" data-page="profile">
+                <img id="sidebarAvatar" src="assets/music/Default-Avatar.svg" alt="Profile avatar">
+                <span class="profile-copy">
+                    <strong id="sidebarName">Music Lover</strong>
+                    <small>Vibe member</small>
+                </span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </aside>
+
+        <main id="mainContent" class="main-content">
+            <header class="topbar">
+                <div class="welcome-copy">
+                    <p id="greeting">Good evening</p>
+                    <h1>Welcome back, <span id="headerName">Music Lover</span></h1>
+                </div>
+
+                <div class="search-wrap">
+                    <label class="search-box" for="searchInput">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input id="searchInput" type="search" autocomplete="off" placeholder="Search songs, artists, albums">
+                        <kbd>⌘ K</kbd>
+                    </label>
+                    <div id="searchResults" class="search-results" hidden></div>
+                </div>
+            </header>
+
+            <section id="homePage" class="page-section" data-page-section="home">
+                <section class="hero" aria-labelledby="heroTitle">
+                    <div class="hero-copy">
+                        <span class="eyebrow">TELUGU ORIGINALS</span>
+                        <h2 id="heroTitle">Full-length Telugu music,<br>made for every mood.</h2>
+                        <p>Original local tracks with complete playback.</p>
+                        <button id="exploreBtn" class="primary-button" type="button">
+                            <i class="fa-solid fa-play"></i> Explore music
+                        </button>
+                    </div>
+                    <div class="hero-art" aria-hidden="true">
+                        <span class="orbit orbit-one"></span>
+                        <span class="orbit orbit-two"></span>
+                        <i class="fa-solid fa-compact-disc"></i>
+                    </div>
+                </section>
+
+                <section class="content-section" aria-labelledby="trendingTitle">
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">MADE FOR YOU</span>
+                            <h2 id="trendingTitle">Trending now</h2>
+                        </div>
+                        <button class="text-button" type="button" data-page="discover">View all <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div id="trendingGrid" class="song-grid"></div>
+                </section>
+
+                <section class="content-section" aria-labelledby="albumTitle">
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">POPULAR COLLECTIONS</span>
+                            <h2 id="albumTitle">Popular albums</h2>
+                        </div>
+                    </div>
+                    <div id="albumGrid" class="album-grid"></div>
+                </section>
+
+                <section class="content-section" aria-labelledby="recentTitle">
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span>
+                            <h2 id="recentTitle">Recently played</h2>
+                        </div>
+                    </div>
+                    <div id="recentGrid" class="recent-grid"></div>
+                </section>
+
+                <section class="content-section" aria-labelledby="playlistTitle">
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">CURATED FOR YOUR DAY</span>
+                            <h2 id="playlistTitle">Recommended playlists</h2>
+                        </div>
+                    </div>
+                    <div id="playlistGrid" class="playlist-grid"></div>
+                </section>
+
+                <section class="explore-banner" aria-labelledby="exploreTitle">
+                    <div>
+                        <span class="eyebrow">EXPLORE SOMETHING NEW</span>
+                        <h2 id="exploreTitle">Find your next favorite song.</h2>
+                        <p>Browse moods and genres curated by VIBE PLAYER.</p>
+                    </div>
+                    <button class="primary-button" type="button" data-page="discover">Browse Discover</button>
+                </section>
+            </section>
+
+            <section id="discoverPage" class="page-section" data-page-section="discover" hidden>
+                <div class="page-heading">
+                    <span class="eyebrow">DISCOVER</span>
+                    <h1>Find something unforgettable.</h1>
+                    <p>Complete Telugu tracks, albums, and artists.</p>
+                </div>
+
+                <section class="content-section" aria-labelledby="discoverTrending">
+                    <div class="section-heading"><h2 id="discoverTrending">Trending music</h2></div>
+                    <div id="discoverTrendingGrid" class="song-grid"></div>
+                </section>
+
+                <section class="content-section" aria-labelledby="artistTitle">
+                    <div class="section-heading"><h2 id="artistTitle">Popular artists</h2></div>
+                    <div id="artistGrid" class="artist-grid"></div>
+                </section>
+
+                <section class="content-section" aria-labelledby="newReleaseTitle">
+                    <div class="section-heading"><h2 id="newReleaseTitle">New releases</h2></div>
+                    <div id="newReleaseGrid" class="song-grid"></div>
+                </section>
+
+                <section class="content-section" aria-labelledby="categoryTitle">
+                    <div class="section-heading"><h2 id="categoryTitle">Music categories</h2></div>
+                    <div id="categoryGrid" class="category-grid"></div>
+                </section>
+            </section>
+
+            <section id="artistsPage" class="page-section" data-page-section="artists" hidden>
+                <div class="page-heading">
+                    <span class="eyebrow">SINGERS · SPOTIFY INDIA</span>
+                    <h1>Telugu &amp; Tamil Singers.</h1>
+                    <p>Tap any singer to open their songs on Spotify in a new tab.</p>
+                </div>
+                <div id="artistFilters" class="artist-filters" role="group" aria-label="Filter singers by language">
+                    <button class="filter-pill active" type="button" data-artist-filter="all">All Singers</button>
+                    <button class="filter-pill" type="button" data-artist-filter="Telugu">Telugu</button>
+                    <button class="filter-pill" type="button" data-artist-filter="Tamil">Tamil</button>
+                </div>
+                <div id="artistsPageGrid" class="artist-grid"></div>
+            </section>
+
+            <section id="libraryPage" class="page-section" data-page-section="library" hidden>
+                <div class="page-heading">
+                    <span class="eyebrow">MY LIBRARY</span>
+                    <h1>Your music, all in one place.</h1>
+                    <p>Every track available in VIBE PLAYER.</p>
+                </div>
+                <div id="libraryGrid" class="song-grid"></div>
+            </section>
+
+            <section id="favoritesPage" class="page-section" data-page-section="favorites" hidden>
+                <div class="page-heading">
+                    <span class="eyebrow">FAVORITES</span>
+                    <h1>Liked songs.</h1>
+                    <p>The tracks you keep coming back to.</p>
+                </div>
+                <div id="favoritesGrid" class="song-grid"></div>
+            </section>
+
+            <section id="profilePage" class="page-section" data-page-section="profile" hidden>
+                <div class="profile-header">
+                    <div class="profile-identity">
+                        <button id="profilePhotoBtn" class="profile-photo-button" type="button" aria-label="Upload profile photo">
+                            <img id="profileAvatar" src="assets/music/Default-Avatar.svg" alt="Profile avatar">
+                            <span><i class="fa-solid fa-camera"></i></span>
+                        </button>
+                        <input id="profilePhotoInput" type="file" accept="image/*" hidden>
+                        <p id="profilePhotoStatus" class="profile-photo-status" role="status"></p>
+                        <div>
+                            <span class="eyebrow">YOUR PROFILE</span>
+                            <h1 id="profileName">Music Lover</h1>
+                            <p id="profileEmail">musiclover@example.com</p>
+                        </div>
+                    </div>
+                    <button id="editProfileBtn" class="secondary-button" type="button">
+                        <i class="fa-solid fa-pen"></i> Edit profile
+                    </button>
+                </div>
+
+                <form id="profileForm" class="profile-form" hidden>
+                    <label for="profileNameInput">Username</label>
+                    <input id="profileNameInput" type="text" maxlength="32" required>
+                    <label for="profileEmailInput">Email</label>
+                    <input id="profileEmailInput" type="email" maxlength="64" required>
+                    <div class="form-actions">
+                        <button id="cancelProfileBtn" class="secondary-button" type="button">Cancel</button>
+                        <button class="primary-button" type="submit">Save changes</button>
+                    </div>
+                </form>
+
+                <div class="profile-stats">
+                    <article><strong id="likedCount">0</strong><span>Liked songs</span></article>
+                    <article><strong id="recentCount">0</strong><span>Recently played</span></article>
+                    <article><strong id="libraryCount">0</strong><span>Available songs</span></article>
+                </div>
+
+                <section class="content-section" aria-labelledby="profileRecentTitle">
+                    <div class="section-heading"><h2 id="profileRecentTitle">Recently played</h2></div>
+                    <div id="profileRecentGrid" class="recent-grid"></div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <footer class="player" aria-label="Music player">
+        <div class="current-song">
+            <button id="currentSongButton" class="current-song-button" type="button" aria-label="Open full screen player" disabled>
+                <img id="currentCover" src="assets/music/Panchadhara-Bomma-cover.svg" alt="Current album artwork">
+                <div class="song-info">
+                    <strong id="currentTitle">Select a song</strong>
+                    <span id="currentArtist">Your music is ready</span>
+                </div>
+            </button>
+            <button id="likeBtn" class="icon-button" type="button" aria-label="Like current song" disabled>
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </div>
+
+        <div class="player-center">
+            <div class="control-buttons">
+                <button id="shuffleBtn" class="icon-button" type="button" aria-label="Shuffle" aria-pressed="false">
+                    <i class="fa-solid fa-shuffle"></i>
+                </button>
+                <button id="prevBtn" class="icon-button" type="button" aria-label="Previous song">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button id="playBtn" class="play-button" type="button" aria-label="Play" disabled>
+                    <i class="fa-solid fa-play"></i>
+                </button>
+                <button id="nextBtn" class="icon-button" type="button" aria-label="Next song">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+                <button id="repeatBtn" class="icon-button" type="button" aria-label="Repeat" aria-pressed="false">
+                    <i class="fa-solid fa-repeat"></i>
+                </button>
+                <button id="autoPlayBtn" class="icon-button control-active" type="button" aria-label="Auto Play" aria-pressed="true">
+                    <i class="fa-solid fa-forward-fast"></i>
+                </button>
+            </div>
+            <div class="progress-area">
+                <span id="currentTime">0:00</span>
+                <input id="progressBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Playback progress">
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+
+        <div class="volume-control">
+            <button id="volumeIcon" class="icon-button" type="button" aria-label="Mute">
+                <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+        </div>
+    </footer>
+
+    <section id="fullScreenPlayer" class="full-screen-player" role="dialog" aria-modal="true" aria-labelledby="fullScreenTitle" hidden>
+        <button id="closeFullScreen" class="full-screen-close icon-button" type="button" aria-label="Close full screen player">
+            <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="full-screen-content">
+            <img id="fullScreenCover" src="assets/music/Default-Avatar.svg" alt="Current album artwork">
+            <div class="full-screen-copy">
+                <span class="eyebrow">NOW PLAYING</span>
+                <h2 id="fullScreenTitle">Select a song</h2>
+                <p id="fullScreenArtist">Your music is ready</p>
+                <p id="fullScreenAlbum"></p>
+            </div>
+            <div class="full-screen-controls">
+                <button id="fullPrevBtn" class="icon-button" type="button" aria-label="Previous song">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button id="fullPlayBtn" class="play-button" type="button" aria-label="Play">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+                <button id="fullNextBtn" class="icon-button" type="button" aria-label="Next song">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+            </div>
+            <div class="full-screen-progress">
+                <span id="fullCurrentTime">0:00</span>
+                <input id="fullProgressBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Playback progress">
+                <span id="fullDuration">0:00</span>
+            </div>
+        </div>
+    </section>
+
+    <audio id="audio" preload="metadata"></audio>
+    <script src="MusicData.js"></script>
+    <script src="Music.js"></script>
+</body>
+</html>
